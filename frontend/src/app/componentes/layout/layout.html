@@ -1,1 +1,20 @@
-<p>layout works!</p>
+<header class="barra">
+  <h1>Banco de Ayuda</h1>
+  <button type="button" class="hamburguesa" (click)="alternarMenu()">Menú</button>
+</header>
+
+<nav [class.abierto]="menuAbierto()">
+  <a routerLink="/dashboard" routerLinkActive="activo">Inicio</a>
+  <a routerLink="/mapa" routerLinkActive="activo">Mapa en vivo</a>
+  <a routerLink="/nueva-solicitud" routerLinkActive="activo">Nueva solicitud</a>
+  <a routerLink="/envios" routerLinkActive="activo">Envíos</a>
+  <a routerLink="/mis-solicitudes" routerLinkActive="activo">Mis solicitudes</a>
+  <a routerLink="/centros" routerLinkActive="activo">Centros</a>
+  <a routerLink="/repartidor" routerLinkActive="activo">Repartidor</a>
+  <a routerLink="/estadisticas" routerLinkActive="activo">Estadísticas</a>
+  <a routerLink="/perfil" routerLinkActive="activo">Perfil</a>
+</nav>
+
+<main>
+  <router-outlet />
+</main>
