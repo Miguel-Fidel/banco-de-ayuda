@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Prueba SignalR</title></head>
+<body>
+  <h1>Prueba de WebSocket</h1>
+  <p id="estado">Conectando...</p>
+  <button id="btn">Enviar mensaje</button>
+  <ul id="lista"></ul>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <script>
+    const estado = document.getElementById('estado');
+    const lista = document.getElementById('lista');
+
+    const conexion = new signalR.HubConnectionBuilder()
+      .withUrl('/hub/envios')
+      .withAutomaticReconnect()
+      .build();
+
+    conexion.on('mensaje_prueba', (m) => {
+      const li = document.createElement('li');
+      li.textContent = m;
+      lista.appendChild(li);
+    });
+
+    conexion.onreconnecting(() => estado.textContent = 'Reconectando...');
+    conexion.onreconnected(() => estado.textContent = 'Reconectado');
+    conexion.onclose(() => estado.textContent = 'Cerrado');
+
+    conexion.start()
+      .then(() => estado.textContent = 'Conectado (' + location.protocol + ')')
+      .catch(e => estado.textContent = 'Error: ' + e);
+
+    document.getElementById('btn').onclick = () =>
+      conexion.invoke('EnviarPrueba', 'Hola desde ' + new Date().toLocaleTimeString());
+  </script>
+</body>
+</html>
