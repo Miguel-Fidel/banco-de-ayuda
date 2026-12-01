@@ -1,1 +1,21 @@
-<p>login works!</p>
+<section class="login">
+  <h1>Iniciar sesión</h1>
+
+  <form (ngSubmit)="entrar()">
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" name="correo" [(ngModel)]="correo" autocomplete="email" />
+
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" type="password" name="contrasena" [(ngModel)]="contrasena" autocomplete="current-password" />
+
+    <button type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Entrando...' : 'Entrar' }}
+    </button>
+  </form>
+
+  @if (mensaje()) {
+    <p class="error" role="alert">{{ mensaje() }}</p>
+  }
+
+  <p>¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+</section>
