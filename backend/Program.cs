@@ -23,6 +23,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 var app = builder.Build();
 var cs = builder.Configuration.GetConnectionString("Default") ?? "";
+await Seed.EjecutarAsync(cs);
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
@@ -33,6 +34,8 @@ app.UseAuthorization();
 app.MapGet("/api/salud", () => new { ok = true, hora = DateTime.UtcNow });
 
 app.MapAuthEndpoints(cs);
+app.MapCentrosEndpoints(cs);
+app.MapEnviosEndpoints(cs);
 
 app.MapHub<EnviosHub>("/hub/envios");
 
