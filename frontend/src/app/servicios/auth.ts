@@ -24,4 +24,19 @@ export class Auth {
         this.usuario.set(datos);
       });
   }
+  
+    registro(nombre: string, correo: string, contrasena: string, rol: string): Promise<void> {
+    return fetch('/api/auth/registro', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre, correo, contrasena, rol }),
+    }).then((respuesta) => {
+      if (respuesta.status === 409) {
+        throw new Error('Ese correo ya está registrado.');
+      }
+      if (!respuesta.ok) {
+        throw new Error('El servidor respondió con un error (' + respuesta.status + ').');
+      }
+    });
+  }
 }

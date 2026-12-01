@@ -1,1 +1,31 @@
-<p>registro works!</p>
+<section class="registro">
+  <h1>Crear cuenta</h1>
+
+  <form (ngSubmit)="registrar()">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" name="nombre" [(ngModel)]="nombre" autocomplete="name" />
+
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" name="correo" [(ngModel)]="correo" autocomplete="email" />
+
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" type="password" name="contrasena" [(ngModel)]="contrasena" autocomplete="new-password" />
+
+    <label for="rol">Soy</label>
+    <select id="rol" name="rol" [(ngModel)]="rol">
+      @for (r of roles; track r) {
+        <option [value]="r">{{ r }}</option>
+      }
+    </select>
+
+    <button type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Registrando...' : 'Registrarme' }}
+    </button>
+  </form>
+
+  @if (mensaje()) {
+    <p class="error" role="alert">{{ mensaje() }}</p>
+  }
+
+  <p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+</section>
