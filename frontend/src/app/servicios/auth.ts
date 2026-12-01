@@ -12,8 +12,11 @@ export class Auth {
       body: JSON.stringify({ correo, contrasena }),
     })
       .then((respuesta) => {
-        if (!respuesta.ok) {
+        if (respuesta.status === 401) {
           throw new Error('Correo o contraseña incorrectos.');
+        }
+        if (!respuesta.ok) {
+          throw new Error('El servidor respondió con un error (' + respuesta.status + ').');
         }
         return respuesta.json();
       })
