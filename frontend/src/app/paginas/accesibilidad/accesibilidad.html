@@ -1,0 +1,72 @@
+<section class="tarjeta">
+  <h1>Accesibilidad y preferencias</h1>
+  <p>
+    Ajusta la página a tus necesidades. Tus elecciones se guardan en este navegador
+    y se aplican cada vez que vuelvas.
+  </p>
+
+  <div class="fila-insumo">
+    <label for="contraste">Alto contraste (fondo oscuro y colores intensos)</label>
+    <input
+      id="contraste"
+      type="checkbox"
+      [checked]="altoContraste()"
+      (change)="alternarContraste()"
+    />
+  </div>
+
+  <p>Tamaño de letra</p>
+  @for (t of tamanos; track t) {
+    <button
+      type="button"
+      class="boton secundario"
+      [class.activo]="tamanoLetra() === t"
+      (click)="cambiarTamano(t)"
+    >
+      {{ t }}%
+    </button>
+  }
+
+  <button type="button" class="boton secundario" (click)="restablecer()">Restablecer</button>
+</section>
+
+<section class="tarjeta">
+  <h2>¿Qué guardamos en tu navegador y por qué?</h2>
+  <div class="tabla-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Dato</th>
+          <th scope="col">Dónde</th>
+          <th scope="col">Por qué se eligió ahí</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>banco_sesion</code></td>
+          <td>Cookie HttpOnly (la crea el servidor)</td>
+          <td>
+            Mantiene tu sesión abierta. Es HttpOnly: ningún script de la página puede leerla,
+            lo que protege tu sesión si hubiera código malicioso. Viaja sola en cada petición.
+          </td>
+        </tr>
+        <tr>
+          <td><code>altoContraste</code>, <code>tamanoLetra</code></td>
+          <td>localStorage</td>
+          <td>
+            Son preferencias personales que deben recordarse aunque cierres el navegador.
+            No son datos sensibles y no hace falta enviarlas al servidor.
+          </td>
+        </tr>
+        <tr>
+          <td><code>catalogo.busqueda</code>, <code>solicitud.borrador</code></td>
+          <td>sessionStorage</td>
+          <td>
+            Datos temporales de lo que estás haciendo. Viven solo en esta pestaña
+            y se borran al cerrarla, para no dejar rastros.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
