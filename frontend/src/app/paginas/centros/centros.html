@@ -1,0 +1,40 @@
+<section class="tarjeta">
+  <h1>Centros de acopio</h1>
+  @if (cargando()) { <p role="status">Cargando…</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <app-mapa [puntos]="puntos()" descripcion="Mapa de los centros de acopio" />
+
+  <h2>Elige un centro para ver su inventario</h2>
+  <div class="acciones">
+    @for (c of centros(); track c.id) {
+      <button type="button" class="boton secundario" (click)="ver(c)"
+              [attr.aria-pressed]="elegido()?.id === c.id">
+        {{ c.nombre }}
+      </button>
+    }
+  </div>
+
+  @if (elegido(); as c) {
+    <h2>Inventario de {{ c.nombre }}</h2>
+    @if (c.direccion) { <p>Dirección: {{ c.direccion }}</p> }
+    <div class="tabla-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">Categoría</th><th scope="col">Insumo</th><th scope="col">Cantidad</th></tr>
+        </thead>
+        <tbody>
+          @for (i of insumos(); track i.id) {
+            <tr>
+              <td>{{ i.categoria }}</td>
+              <td>{{ i.nombre }}</td>
+              <td>{{ i.cantidad }} {{ i.unidad }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3">Este centro no tiene insumos registrados.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

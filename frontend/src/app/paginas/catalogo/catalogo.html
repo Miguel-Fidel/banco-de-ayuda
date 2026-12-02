@@ -1,0 +1,38 @@
+<section class="tarjeta">
+  <h1>Catálogo de insumos</h1>
+  <p>Lo que hay disponible sumando todos los centros de acopio.</p>
+
+  <label for="buscar">Buscar insumo</label>
+  <input id="buscar" type="search" [(ngModel)]="busqueda" placeholder="Ej. arroz" />
+
+  @if (cargando()) { <p role="status">Cargando…</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (!cargando() && !error()) {
+    <div class="tabla-scroll">
+      <table>
+        <caption class="solo-lectores">Insumos disponibles</caption>
+        <thead>
+          <tr>
+            <th scope="col">Categoría</th>
+            <th scope="col">Insumo</th>
+            <th scope="col">Unidad</th>
+            <th scope="col">Disponible</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (i of filtrados(); track i.nombre) {
+            <tr>
+              <td>{{ i.categoria }}</td>
+              <td>{{ i.nombre }}</td>
+              <td>{{ i.unidad }}</td>
+              <td>{{ i.cantidad }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4">No hay insumos que coincidan con la búsqueda.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
