@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Layout } from './componentes/layout/layout';
+import { protegerRutasGuard } from './guards/proteger-rutas-guard';
 import { Login } from './paginas/login/login';
 import { Registro } from './paginas/registro/registro';
 import { Dashboard } from './paginas/dashboard/dashboard';
@@ -18,10 +19,11 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'registro', component: Registro },
 
-  // Vistas con menú (dentro del layout)
+  // Vistas con menú (dentro del layout), solo si hay sesión
   {
     path: '',
     component: Layout,
+    canActivate: [protegerRutasGuard],
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard', component: Dashboard },
