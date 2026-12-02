@@ -2,8 +2,7 @@ using System.Security.Claims;
 using Dapper;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.Data.SqlClient;
-
+using Npgsql;
 public record RegistroDto(string? Nombre, string? Correo, string? Contrasena,
                           string? Rol, string? Direccion, string? NecesidadesAccesibilidad);
 public record LoginDto(string? Correo, string? Contrasena);
@@ -18,8 +17,8 @@ public class UsuarioFila
 
 public static class AuthEndpoints
 {
-    // Roles que una persona puede elegir al registrarse por su cuenta.
-    // coordinador y admin los asigna un administrador, para que nadie se de permisos solo.
+    // Roles que una persona puede elegir al registrarse por su cuenta
+    // coordinador y admin los asigna un administrador para que nadie se de permisos solo
     static readonly string[] RolesPublicos = { "beneficiario", "donante", "repartidor" };
 
     public static void MapAuthEndpoints(this WebApplication app, string cs)
@@ -40,7 +39,7 @@ public static class AuthEndpoints
 
             var correo = d.Correo.Trim().ToLowerInvariant();
 
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             await db.OpenAsync();
 
             var existe = await db.ExecuteScalarAsync<int>(
@@ -56,8 +55,8 @@ public static class AuthEndpoints
 
             var idUsuario = await db.ExecuteScalarAsync<int>(
                 @"INSERT INTO usuarios (nombre, correo, contrasena_hash, rol)
-                  OUTPUT INSERTED.id
-                  VALUES (@nombre, @correo, @hash, @rol)",
+                VALUES (@nombre, @correo, @hash, @rol)
+                RETURNING id",
                 new { nombre = d.Nombre.Trim(), correo, hash, rol }, tx);
 
             if (rol == "beneficiario")
@@ -83,7 +82,7 @@ public static class AuthEndpoints
             if (string.IsNullOrWhiteSpace(d.Correo) || string.IsNullOrWhiteSpace(d.Contrasena))
                 return Results.BadRequest(new { error = "Escribe correo y contraseña." });
 
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             var u = await db.QuerySingleOrDefaultAsync<UsuarioFila>(
                 @"SELECT id AS Id, nombre AS Nombre, rol AS Rol, contrasena_hash AS Hash
                   FROM usuarios WHERE correo = @correo",
