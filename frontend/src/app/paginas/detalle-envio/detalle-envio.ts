@@ -1,20 +1,26 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api } from '../../servicios/api';
+import { TiempoReal } from '../../servicios/tiempo-real';
 import { RespuestaDetalle } from '../../modelos/api';
 import { Mapa, PuntoMapa } from '../../componentes/mapa/mapa';
+import { EstadoConexion } from '../../componentes/estado-conexion/estado-conexion';
 import { textoError } from '../../utilidades/errores';
 import { fechaLocal } from '../../utilidades/fechas';
 
 @Component({
   selector: 'app-detalle-envio',
-  imports: [RouterLink, Mapa],
+  imports: [RouterLink, Mapa, EstadoConexion],
   templateUrl: './detalle-envio.html',
   styleUrl: './detalle-envio.scss',
 })
 export class DetalleEnvio implements OnInit {
   private api = inject(Api);
   private ruta = inject(ActivatedRoute);
+  private tiempoReal = inject(TiempoReal);
+
+  private id = 0;
+  private desde = Date.now();
 
   datos = signal<RespuestaDetalle | null>(null);
   cargando = signal(true);
@@ -23,7 +29,6 @@ export class DetalleEnvio implements OnInit {
   protected etapas = ['Solicitado', 'Asignado', 'En ruta', 'Llegó', 'Entregado'];
   protected fecha = fechaLocal;
 
-  // posición del estado actual dentro de las etapas, -1 si es Incidencia o Cancelado
   indice = computed(() => this.etapas.indexOf(this.datos()?.envio.estado ?? ''));
 
   puntos = computed<PuntoMapa[]>(() => {
@@ -43,10 +48,27 @@ export class DetalleEnvio implements OnInit {
     return lista;
   });
 
+  constructor() {
+    // si llega un evento de este envío, se vuelve a pedir el detalle
+    effect(() => {
+      const ev = this.tiempoReal.ultimoEvento();
+      if (!ev || ev.hora.getTime() < this.desde) return;
+      untracked(() => {
+        const d = ev.datos as { id?: number } | null;
+        if (d?.id === this.id) void this.cargar();
+      });
+    });
+  }
+
   async ngOnInit() {
-    const id = Number(this.ruta.snapshot.paramMap.get('id'));
+    this.id = Number(this.ruta.snapshot.paramMap.get('id'));
+    await this.cargar();
+    await this.tiempoReal.iniciar();
+  }
+
+  private async cargar() {
     try {
-      this.datos.set(await this.api.envio(id));
+      this.datos.set(await this.api.envio(this.id));
     } catch (e) {
       this.error.set(textoError(e));
     } finally {

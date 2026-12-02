@@ -4,6 +4,8 @@ GO
 USE BancoAyuda;
 GO
 
+/* $env:ConnectionStrings__Default = 'Host=dpg-dc7mmlm1egvs7393ubvg-a.oregon-postgres.render.com;Port=5432;Database=banco_ayuda_db;Username=banco_ayuda_db_user;Password=FFjiXKRllw8OOtIDu5kTULAYUO5EMSro;SSL Mode=Require;Trust Server Certificate=true' */
+
 -- 1. usuarios: cuentas del sistema, con rol
 CREATE TABLE usuarios (
     id INT IDENTITY(1,1) PRIMARY KEY,
