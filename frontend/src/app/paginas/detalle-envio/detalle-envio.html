@@ -1,0 +1,48 @@
+<p><a routerLink="/envios">← Volver a los envíos</a></p>
+
+@if (cargando()) { <p role="status">Cargando…</p> }
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+@if (datos(); as d) {
+  <section class="tarjeta">
+    <h1>Envío #{{ d.envio.id }}</h1>
+    <app-estado-conexion />
+    <p>Estado actual: <span class="estado">{{ d.envio.estado }}</span></p>
+
+    <ol class="etapas" aria-label="Avance del envío">
+      @for (e of etapas; track e; let i = $index) {
+        <li [class.hecha]="i <= indice()" [attr.aria-current]="i === indice() ? 'step' : null">
+          {{ e }}@if (i === indice()) { <span> (actual)</span> }
+        </li>
+      }
+    </ol>
+
+    <dl>
+      <dt>Centro de acopio</dt><dd>{{ d.envio.centro ?? '—' }}</dd>
+      <dt>Repartidor</dt><dd>{{ d.envio.repartidor ?? 'Sin asignar' }}</dd>
+      <dt>Dirección</dt><dd>{{ d.envio.direccion || '—' }}</dd>
+      <dt>Solicitado</dt><dd>{{ fecha(d.envio.fechaSolicitud) }}</dd>
+      <dt>Entregado</dt><dd>{{ fecha(d.envio.fechaEntrega) }}</dd>
+      <dt>Prioridad</dt><dd>{{ d.envio.prioridad > 0 ? 'Alta (por accesibilidad)' : 'Normal' }}</dd>
+      @if (d.envio.necesidades) {
+        <dt>Necesidades de accesibilidad</dt><dd>{{ d.envio.necesidades }}</dd>
+      }
+    </dl>
+
+    <h2>Contenido</h2>
+    <div class="tabla-scroll">
+      <table>
+        <thead><tr><th scope="col">Insumo</th><th scope="col">Cantidad</th></tr></thead>
+        <tbody>
+          @for (it of d.items; track it.nombre) {
+            <tr><td>{{ it.nombre }}</td><td>{{ it.cantidad }} {{ it.unidad }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Mapa</h2>
+    <app-mapa [puntos]="puntos()" descripcion="Mapa del envío" />
+    <p class="ayuda">Azul: centro. Naranja: lugar de entrega. Verde: repartidor.</p>
+  </section>
+}

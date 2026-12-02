@@ -1,1 +1,301 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --fondo: #f4f7fb;
+  --texto: #1b2430;
+  --tarjeta: #ffffff;
+  --primario: #0b5cab;
+  --primario-texto: #ffffff;
+  --borde: #c9d3e0;
+  --error: #b00020;
+  font-size: 100%;
+}
+
+// Modo alto contraste (se activará desde el menú de accesibilidad)
+:root.alto-contraste {
+  --fondo: #000000;
+  --texto: #ffffff;
+  --tarjeta: #000000;
+  --primario: #ffff00;
+  --primario-texto: #000000;
+  --borde: #ffffff;
+  --error: #ff8a8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--primario);
+}
+
+:root.alto-contraste a {
+  color: #7fdbff;
+}
+
+:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 2px;
+}
+
+.saltar {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--primario);
+  color: var(--primario-texto);
+  padding: .5rem 1rem;
+}
+
+.saltar:focus {
+  left: 0;
+  z-index: 10;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  background: var(--tarjeta);
+  border-bottom: 2px solid var(--borde);
+}
+
+.barra nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
+.marca {
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.activo {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.quien {
+  font-size: .9rem;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.tarjeta {
+  background: var(--tarjeta);
+  border: 2px solid var(--borde);
+  border-radius: .75rem;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.tarjetas {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.portada {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.lema {
+  font-size: 1.15rem;
+  max-width: 40rem;
+  margin: 0 auto 1.5rem;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+}
+
+.formulario {
+  max-width: 32rem;
+  margin: 1rem auto;
+}
+
+label {
+  display: block;
+  margin: .75rem 0 .25rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: .6rem;
+  font: inherit;
+  color: var(--texto);
+  background: var(--tarjeta);
+  border: 2px solid var(--borde);
+  border-radius: .5rem;
+}
+
+.ayuda {
+  font-size: .9rem;
+  margin: .25rem 0 0;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .65rem 1.2rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--primario-texto);
+  background: var(--primario);
+  border: 2px solid var(--primario);
+  border-radius: .5rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.boton.secundario {
+  background: transparent;
+  color: var(--primario);
+}
+
+:root.alto-contraste .boton.secundario {
+  color: #ffff00;
+}
+
+.boton:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+@media (max-width: 40rem) {
+  .barra {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main {
+    padding: .75rem;
+  }
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+  margin: .75rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: .5rem .6rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+th {
+  border-bottom: 2px solid var(--borde);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.estado {
+  display: inline-block;
+  padding: .1rem .6rem;
+  border: 2px solid var(--borde);
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: .9rem;
+}
+
+.fila-insumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.fila-insumo label {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+
+.fila-insumo input {
+  width: 7rem;
+}
+
+.etapas {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.etapas li {
+  padding: .35rem .8rem;
+  border: 2px dashed var(--borde);
+  border-radius: 1rem;
+}
+
+.etapas li.hecha {
+  border-style: solid;
+  font-weight: 700;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .25rem 1rem;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+@media (max-width: 40rem) {
+  dl {
+    grid-template-columns: 1fr;
+  }
+}

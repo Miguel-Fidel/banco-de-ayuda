@@ -1,0 +1,40 @@
+<section class="tarjeta">
+  <h1>Solicitar ayuda</h1>
+
+  <h2>1. ¿Dónde te la entregamos?</h2>
+  <button type="button" class="boton" (click)="usarMiUbicacion()" [disabled]="buscando()">
+    {{ buscando() ? 'Buscando tu ubicación…' : 'Usar mi ubicación actual' }}
+  </button>
+  <p class="ayuda">Si prefieres, toca el mapa para marcar el lugar de entrega.</p>
+  @if (aviso()) { <p role="status" class="ayuda">{{ aviso() }}</p> }
+
+  <app-mapa [puntos]="puntos()" [permitirClic]="true"
+            descripcion="Mapa para marcar el lugar de entrega"
+            (elegido)="marcar($event)" />
+  <p class="ayuda">Azul: centros de acopio. Naranja: tu lugar de entrega.</p>
+
+  @if (posicion(); as p) {
+    <p>Lugar elegido: {{ p.lat.toFixed(5) }}, {{ p.lng.toFixed(5) }}</p>
+  }
+
+  <label for="direccion">Dirección o referencias (opcional)</label>
+  <input id="direccion" type="text" [(ngModel)]="direccion" />
+
+  <h2>2. ¿Qué necesitas?</h2>
+  @for (i of catalogo(); track i.nombre) {
+    <div class="fila-insumo">
+      <label [for]="'cant-' + $index">
+        {{ i.nombre }} <small>({{ i.unidad }})</small>
+      </label>
+      <input [id]="'cant-' + $index" type="number" min="0" step="1"
+             [ngModel]="cantidades()[i.nombre] ?? 0"
+             (ngModelChange)="cambiarCantidad(i.nombre, $event)" />
+    </div>
+  }
+
+  <h2>3. Enviar</h2>
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  <button type="button" class="boton" (click)="enviar()" [disabled]="enviando()">
+    {{ enviando() ? 'Enviando…' : 'Solicitar envío' }}
+  </button>
+</section>

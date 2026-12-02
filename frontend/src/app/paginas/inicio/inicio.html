@@ -1,0 +1,33 @@
+<section class="portada">
+  <h1>Banco de Ayuda</h1>
+  <p class="lema">
+    Alimentos no perecederos e insumos de higiene que llegan a quien los necesita,
+    con seguimiento en tiempo real.
+  </p>
+  @if (!auth.usuario()) {
+    <div class="acciones">
+      <a class="boton" routerLink="/registro">Crear cuenta</a>
+      <a class="boton secundario" routerLink="/login">Entrar</a>
+    </div>
+  } @else {
+    <a class="boton" routerLink="/panel">Ir a mi panel</a>
+  }
+</section>
+
+<section class="tarjetas">
+  <article class="tarjeta">
+    <h2>Responsabilidad social</h2>
+    <p>Los donantes y los centros de acopio abastecen envíos que se entregan a familias en necesidad.</p>
+  </article>
+  <article class="tarjeta">
+    <h2>Equidad e inclusión</h2>
+    <p>
+      Si indicas una necesidad de accesibilidad, tu solicitud sube de prioridad.
+      Puedes cambiar el contraste y el tamaño de letra en cualquier momento.
+    </p>
+  </article>
+  <article class="tarjeta">
+    <h2>Innovación social</h2>
+    <p>Seguimiento del repartidor en el mapa, con avisos cuando llega a tu domicilio.</p>
+  </article>
+</section>

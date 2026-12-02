@@ -1,0 +1,27 @@
+.conexion {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .9rem;
+    margin: .25rem 0;
+}
+
+.punto {
+    width: .8rem;
+    height: .8rem;
+    border-radius: 50%;
+    border: 2px solid var(--texto);
+}
+
+[data-estado='conectado'] .punto {
+    background: #2e7d32;
+}
+
+[data-estado='conectando'] .punto,
+[data-estado='reconectando'] .punto {
+    background: #ff9800;
+}
+
+[data-estado='desconectado'] .punto {
+    background: #c62828;
+}

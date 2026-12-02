@@ -1,0 +1,65 @@
+<section class="tarjeta">
+  <h1>Estadísticas</h1>
+  <p>Resumen de los envíos registrados en el Banco de Ayuda.</p>
+
+  @if (cargando()) { <p role="status">Cargando…</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (!cargando() && !error()) {
+    <div class="rejilla-graficas">
+      <article>
+        <h2>Envíos por estado</h2>
+        <app-grafica tipo="doughnut" titulo="Envíos por estado"
+                     [etiquetas]="estado().etiquetas" [valores]="estado().valores"
+                     descripcion="Gráfica de dona con los envíos por estado" />
+        <details>
+          <summary>Ver los datos en tabla</summary>
+          <table>
+            <thead><tr><th scope="col">Estado</th><th scope="col">Envíos</th></tr></thead>
+            <tbody>
+              @for (f of porEstado(); track f.etiqueta) {
+                <tr><td>{{ f.etiqueta }}</td><td>{{ f.total }}</td></tr>
+              } @empty { <tr><td colspan="2">Todavía no hay envíos.</td></tr> }
+            </tbody>
+          </table>
+        </details>
+      </article>
+
+      <article>
+        <h2>Unidades pedidas por categoría</h2>
+        <app-grafica tipo="bar" titulo="Unidades por categoría"
+                     [etiquetas]="categoria().etiquetas" [valores]="categoria().valores"
+                     descripcion="Gráfica de barras con las unidades pedidas por categoría" />
+        <details>
+          <summary>Ver los datos en tabla</summary>
+          <table>
+            <thead><tr><th scope="col">Categoría</th><th scope="col">Unidades</th></tr></thead>
+            <tbody>
+              @for (f of porCategoria(); track f.etiqueta) {
+                <tr><td>{{ f.etiqueta }}</td><td>{{ f.total }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </details>
+      </article>
+
+      <article>
+        <h2>Envíos por centro de acopio</h2>
+        <app-grafica tipo="pie" titulo="Envíos por centro"
+                     [etiquetas]="centro().etiquetas" [valores]="centro().valores"
+                     descripcion="Gráfica de pastel con los envíos por centro de acopio" />
+        <details>
+          <summary>Ver los datos en tabla</summary>
+          <table>
+            <thead><tr><th scope="col">Centro</th><th scope="col">Envíos</th></tr></thead>
+            <tbody>
+              @for (f of porCentro(); track f.etiqueta) {
+                <tr><td>{{ f.etiqueta }}</td><td>{{ f.total }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </details>
+      </article>
+    </div>
+  }
+</section>

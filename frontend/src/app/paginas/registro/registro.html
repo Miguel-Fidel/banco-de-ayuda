@@ -1,0 +1,42 @@
+<section class="tarjeta formulario">
+  <h1>Crear cuenta</h1>
+  <form (ngSubmit)="crearCuenta()">
+    <label for="nombre">Nombre completo</label>
+    <input id="nombre" name="nombre" type="text" autocomplete="name" required [(ngModel)]="nombre" />
+
+    <label for="correo">Correo</label>
+    <input id="correo" name="correo" type="email" autocomplete="email" required [(ngModel)]="correo" />
+
+    <label for="contrasena">Contraseña (mínimo 6 caracteres)</label>
+    <input id="contrasena" name="contrasena" type="password" autocomplete="new-password" minlength="6"
+           required [(ngModel)]="contrasena" />
+
+    <label for="rol">¿Cómo quieres participar?</label>
+    <select id="rol" name="rol" [(ngModel)]="rol">
+      <option value="beneficiario">Necesito ayuda (beneficiario)</option>
+      <option value="donante">Quiero donar (donante)</option>
+      <option value="repartidor">Quiero repartir (repartidor)</option>
+    </select>
+
+    <label for="direccion">Dirección</label>
+    <input id="direccion" name="direccion" type="text" autocomplete="street-address" [(ngModel)]="direccion" />
+
+    @if (rol() === 'beneficiario') {
+      <label for="necesidades">Necesidades de accesibilidad (opcional)</label>
+      <textarea id="necesidades" name="necesidades" rows="3" [(ngModel)]="necesidades"
+                aria-describedby="ayuda-necesidades"></textarea>
+      <p id="ayuda-necesidades" class="ayuda">
+        Si las indicas (por ejemplo, movilidad reducida o discapacidad visual), tus solicitudes tienen prioridad.
+      </p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button class="boton" type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Creando…' : 'Crear cuenta' }}
+    </button>
+  </form>
+  <p>¿Ya tienes cuenta? <a routerLink="/login">Entrar</a></p>
+</section>

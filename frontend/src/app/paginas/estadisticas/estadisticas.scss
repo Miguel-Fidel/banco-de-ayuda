@@ -1,0 +1,6 @@
+.rejilla-graficas {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+details { margin-top: .5rem; }
