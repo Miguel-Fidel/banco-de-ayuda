@@ -1,0 +1,13 @@
+@if (auth.usuario(); as u) {
+  <section class="tarjeta">
+    <h1>Hola, {{ u.nombre }}</h1>
+    <p>Tu rol es: <strong>{{ u.rol }}</strong></p>
+
+    @switch (u.rol) {
+      @case ('beneficiario') { <p>Aquí podrás solicitar insumos y seguir tus envíos.</p> }
+      @case ('donante') { <p>Aquí podrás ver los centros de acopio y el catálogo.</p> }
+      @case ('repartidor') { <p>Aquí verás los envíos que te asignen.</p> }
+      @default { <p>Aquí verás el panel de administración y coordinación.</p> }
+    }
+  </section>
+}

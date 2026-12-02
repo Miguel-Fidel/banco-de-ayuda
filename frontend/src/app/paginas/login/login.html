@@ -1,0 +1,20 @@
+<section class="tarjeta formulario">
+  <h1>Entrar</h1>
+  <form (ngSubmit)="entrar()">
+    <label for="correo">Correo</label>
+    <input id="correo" name="correo" type="email" autocomplete="email" required [(ngModel)]="correo" />
+
+    <label for="contrasena">Contraseña</label>
+    <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required
+           [(ngModel)]="contrasena" />
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button class="boton" type="submit" [disabled]="cargando()">
+      {{ cargando() ? 'Entrando…' : 'Entrar' }}
+    </button>
+  </form>
+  <p>¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>
+</section>
