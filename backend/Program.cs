@@ -23,7 +23,6 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 var app = builder.Build();
 var cs = builder.Configuration.GetConnectionString("Default") ?? "";
-await Seed.EjecutarAsync(cs);
 
 await Esquema.CrearAsync(cs);
 await Seed.EjecutarAsync(cs);
