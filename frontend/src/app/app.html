@@ -2,9 +2,15 @@
 
 <header class="barra">
   <a class="marca" routerLink="/">Banco de Ayuda</a>
-  <nav aria-label="Principal">
+    <nav aria-label="Principal">
     <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     @if (auth.usuario(); as u) {
+      <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
+      <a routerLink="/centros" routerLinkActive="activo">Centros</a>
+      @if (u.rol === 'beneficiario') {
+        <a routerLink="/solicitar" routerLinkActive="activo">Solicitar</a>
+      }
+      <a routerLink="/envios" routerLinkActive="activo">Envíos</a>
       <a routerLink="/panel" routerLinkActive="activo">Mi panel</a>
       <span class="quien">{{ u.nombre }} ({{ u.rol }})</span>
       <button type="button" class="boton secundario" (click)="salir()">Salir</button>

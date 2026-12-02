@@ -84,3 +84,33 @@ input, select, textarea {
   .barra { flex-direction: column; align-items: flex-start; }
   main { padding: .75rem; }
 }
+
+.tabla-scroll { overflow-x: auto; margin: .75rem 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--borde); }
+th { border-bottom: 2px solid var(--borde); }
+
+.solo-lectores {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.estado {
+  display: inline-block; padding: .1rem .6rem; border: 2px solid var(--borde);
+  border-radius: 1rem; font-weight: 700; font-size: .9rem;
+}
+
+.fila-insumo {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .4rem 0; border-bottom: 1px solid var(--borde);
+}
+.fila-insumo label { margin: 0; flex: 1 1 12rem; }
+.fila-insumo input { width: 7rem; }
+
+.etapas { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.etapas li { padding: .35rem .8rem; border: 2px dashed var(--borde); border-radius: 1rem; }
+.etapas li.hecha { border-style: solid; font-weight: 700; }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+@media (max-width: 40rem) { dl { grid-template-columns: 1fr; } }
