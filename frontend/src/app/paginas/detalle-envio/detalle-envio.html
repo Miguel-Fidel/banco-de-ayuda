@@ -6,6 +6,7 @@
 @if (datos(); as d) {
   <section class="tarjeta">
     <h1>Envío #{{ d.envio.id }}</h1>
+    <app-estado-conexion />
     <p>Estado actual: <span class="estado">{{ d.envio.estado }}</span></p>
 
     <ol class="etapas" aria-label="Avance del envío">

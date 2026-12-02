@@ -43,6 +43,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
@@ -51,19 +52,25 @@
                 "glob": "**/*",
                 "input": "public"
               }
+
+              
             ],
-            "styles": [
-              "node_modules/leaflet/dist/leaflet.css",
+            "allowedCommonJsDependencies": ["leaflet"],
+            "styles": [ 
+              
+            "node_modules/leaflet/dist/leaflet.css",
               "src/styles.scss"
+              
              ]
+             
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",

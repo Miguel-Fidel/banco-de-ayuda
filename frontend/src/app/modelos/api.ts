@@ -69,3 +69,8 @@ export interface RespuestaSolicitud {
   centro: string;
   estado: string;
 }
+
+export interface Conteo {
+  etiqueta: string;
+  total: number;
+}

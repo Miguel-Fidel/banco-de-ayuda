@@ -39,6 +39,7 @@ app.MapGet("/api/salud", () => new { ok = true, hora = DateTime.UtcNow });
 app.MapAuthEndpoints(cs);
 app.MapCentrosEndpoints(cs);
 app.MapEnviosEndpoints(cs);
+app.MapEstadisticasEndpoints(cs);
 
 app.MapHub<EnviosHub>("/hub/envios");
 

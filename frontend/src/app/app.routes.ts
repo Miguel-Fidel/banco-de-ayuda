@@ -10,6 +10,7 @@ import { Envios } from './paginas/envios/envios';
 import { DetalleEnvio } from './paginas/detalle-envio/detalle-envio';
 import { exigirSesion } from './guards/sesion';
 import { exigirRol } from './guards/rol';
+import { Estadisticas } from './paginas/estadisticas/estadisticas';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -22,4 +23,5 @@ export const routes: Routes = [
   { path: 'envios', component: Envios, canActivate: [exigirSesion] },
   { path: 'envios/:id', component: DetalleEnvio, canActivate: [exigirSesion] },
   { path: '**', redirectTo: '' },
+  { path: 'estadisticas', component: Estadisticas, canActivate: [exigirSesion] },
 ];

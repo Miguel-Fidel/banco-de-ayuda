@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import {
-  Centro, EnvioLista, Insumo, RespuestaDetalle, RespuestaSolicitud, Solicitud,
+  Centro, EnvioLista, Insumo, RespuestaDetalle, RespuestaSolicitud, Solicitud, Conteo,
 } from '../modelos/api';
 
 // todas las llamadas al backend excepto la sesión que está en auth
@@ -33,5 +33,16 @@ export class Api {
 
   solicitar(datos: Solicitud) {
     return firstValueFrom(this.http.post<RespuestaSolicitud>('/api/envios', datos));
+  }
+    estadoEnvios() {
+    return firstValueFrom(this.http.get<Conteo[]>('/api/estadisticas/por-estado'));
+  }
+
+  categoriaEnvios() {
+    return firstValueFrom(this.http.get<Conteo[]>('/api/estadisticas/por-categoria'));
+  }
+
+  centroEnvios() {
+    return firstValueFrom(this.http.get<Conteo[]>('/api/estadisticas/por-centro'));
   }
 }
