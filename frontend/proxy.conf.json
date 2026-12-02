@@ -1,0 +1,13 @@
+{
+  "/api": {
+    "target": "https://banco-de-ayuda.onrender.com",
+    "secure": true,
+    "changeOrigin": true
+  },
+  "/hub": {
+    "target": "https://banco-de-ayuda.onrender.com",
+    "secure": true,
+    "changeOrigin": true,
+    "ws": true
+  }
+}
