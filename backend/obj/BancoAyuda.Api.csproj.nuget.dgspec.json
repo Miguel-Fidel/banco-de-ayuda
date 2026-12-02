@@ -54,9 +54,9 @@
               "target": "Package",
               "version": "[2.1.100, )"
             },
-            "Microsoft.Data.SqlClient": {
+            "Npgsql": {
               "target": "Package",
-              "version": "[8.0.0, )"
+              "version": "[11.0.0, )"
             }
           },
           "imports": [
