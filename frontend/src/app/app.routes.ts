@@ -8,9 +8,9 @@ import { Centros } from './paginas/centros/centros';
 import { Solicitar } from './paginas/solicitar/solicitar';
 import { Envios } from './paginas/envios/envios';
 import { DetalleEnvio } from './paginas/detalle-envio/detalle-envio';
+import { Estadisticas } from './paginas/estadisticas/estadisticas';
 import { exigirSesion } from './guards/sesion';
 import { exigirRol } from './guards/rol';
-import { Estadisticas } from './paginas/estadisticas/estadisticas';
 
 export const routes: Routes = [
   { path: '', component: Inicio },
@@ -22,6 +22,6 @@ export const routes: Routes = [
   { path: 'solicitar', component: Solicitar, canActivate: [exigirRol('beneficiario')] },
   { path: 'envios', component: Envios, canActivate: [exigirSesion] },
   { path: 'envios/:id', component: DetalleEnvio, canActivate: [exigirSesion] },
-  { path: '**', redirectTo: '' },
   { path: 'estadisticas', component: Estadisticas, canActivate: [exigirSesion] },
+  { path: '**', redirectTo: '' },
 ];
