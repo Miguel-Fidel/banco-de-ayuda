@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { Auth } from './servicios/auth';
+import { cargarPreferencias } from './utilidades/preferencias';
 
 @Component({
   selector: 'app-root',
@@ -13,6 +14,7 @@ export class App implements OnInit {
   private router = inject(Router);
 
   async ngOnInit() {
+    cargarPreferencias();
     await this.auth.cargarSesion();
   }
 
