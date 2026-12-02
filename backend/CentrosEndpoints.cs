@@ -1,5 +1,5 @@
 using Dapper;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 public class CentroFila
 {
@@ -29,7 +29,7 @@ public static class CentrosEndpoints
         // lista de centros de acopio
         grupo.MapGet("/centros", async () =>
         {
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             var filas = await db.QueryAsync<CentroFila>(
                 @"SELECT id AS Id, nombre AS Nombre, direccion AS Direccion,
                          latitud AS Latitud, longitud AS Longitud
@@ -40,7 +40,7 @@ public static class CentrosEndpoints
         // Inventario de un centro
         grupo.MapGet("/centros/{id:int}/insumos", async (int id) =>
         {
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             var filas = await db.QueryAsync<InsumoFila>(
                 @"SELECT i.id AS Id, i.nombre AS Nombre, i.cantidad AS Cantidad,
                          i.unidad AS Unidad, c.nombre AS Categoria
@@ -53,10 +53,10 @@ public static class CentrosEndpoints
         // Catalogo
         grupo.MapGet("/catalogo", async () =>
         {
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             var filas = await db.QueryAsync<InsumoFila>(
                 @"SELECT MIN(i.nombre) AS Nombre, c.nombre AS Categoria,
-                         MIN(i.unidad) AS Unidad, SUM(i.cantidad) AS Cantidad
+                         MIN(i.unidad) AS Unidad, CAST(SUM(i.cantidad) AS INT) AS Cantidad
                   FROM insumos i JOIN categorias c ON c.id = i.categoria_id
                   GROUP BY LOWER(i.nombre), c.nombre
                   ORDER BY c.nombre, MIN(i.nombre)");

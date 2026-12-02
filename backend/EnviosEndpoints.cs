@@ -1,7 +1,8 @@
 using System.Security.Claims;
 using Dapper;
 using Microsoft.AspNetCore.SignalR;
-using Microsoft.Data.SqlClient;
+
+using Npgsql;
 
 public record ItemSolicitud(string? Nombre, int Cantidad);
 public record SolicitudDto(decimal? Latitud, decimal? Longitud, string? Direccion, List<ItemSolicitud>? Items);
@@ -44,7 +45,7 @@ public class PuntoFila
 
 public static class EnviosEndpoints
 {
-    // Quien puede ver cada envio, segun su rol, se reutiliza en la lista y en el detalle.
+    // Quien puede ver cada envio, segun su rol, se reutiliza en la lista y en el detalle
     const string Visible = @"( @rol IN ('admin','donante')
         OR (@rol = 'beneficiario' AND u.id = @uid)
         OR (@rol = 'repartidor' AND e.repartidor_id = @uid)
@@ -75,7 +76,7 @@ public static class EnviosEndpoints
 
             var uid = int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             await db.OpenAsync();
 
             var benId = await db.ExecuteScalarAsync<int?>(
@@ -130,7 +131,7 @@ public static class EnviosEndpoints
 
             var envioId = await db.ExecuteScalarAsync<int>(
                 @"INSERT INTO envios (beneficiario_id, centro_id, estado)
-                  OUTPUT INSERTED.id VALUES (@benId, @centroId, 'Solicitado')",
+                         VALUES (@benId, @centroId, 'Solicitado') RETURNING id",
                 new { benId, centroId = elegido.Id }, tx);
 
             foreach (var (insumoId, cantidad) in plan)
@@ -153,7 +154,7 @@ public static class EnviosEndpoints
             var uid = int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var rol = user.FindFirstValue(ClaimTypes.Role)!;
 
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             var filas = await db.QueryAsync<EnvioLista>(
                 @"SELECT e.id AS Id, e.estado AS Estado, e.fecha_solicitud AS FechaSolicitud,
                          e.fecha_entrega AS FechaEntrega, c.nombre AS Centro,
@@ -176,7 +177,7 @@ public static class EnviosEndpoints
             var uid = int.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var rol = user.FindFirstValue(ClaimTypes.Role)!;
 
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             var envio = await db.QuerySingleOrDefaultAsync<EnvioDetalleFila>(
                 @"SELECT e.id AS Id, e.estado AS Estado, e.fecha_solicitud AS FechaSolicitud,
                          e.fecha_entrega AS FechaEntrega, c.nombre AS Centro,

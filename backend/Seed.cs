@@ -1,5 +1,5 @@
 using Dapper;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 public static class Seed
 {
@@ -9,8 +9,10 @@ public static class Seed
 
         try
         {
-            await using var db = new SqlConnection(cs);
+            await using var db = new NpgsqlConnection(cs);
             await db.OpenAsync();
+
+            // Si ya hay centros es que la base ya fue sembrada
             var centros = await db.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM centros_acopio");
             if (centros > 0) return;
 
@@ -19,7 +21,7 @@ public static class Seed
             async Task<int> Usuario(string nombre, string correo, string clave, string rol) =>
                 await db.ExecuteScalarAsync<int>(
                     @"INSERT INTO usuarios (nombre, correo, contrasena_hash, rol)
-                      OUTPUT INSERTED.id VALUES (@nombre, @correo, @hash, @rol)",
+                      VALUES (@nombre, @correo, @hash, @rol) RETURNING id",
                     new { nombre, correo, hash = BCrypt.Net.BCrypt.HashPassword(clave), rol }, tx);
 
             await Usuario("Administrador", "admin@banco.com", "Admin123", "admin");
@@ -28,9 +30,9 @@ public static class Seed
             await Usuario("Donante Demo", "donante@banco.com", "Donan123", "donante");
 
             var catAlimentos = await db.ExecuteScalarAsync<int>(
-                "SELECT id FROM categorias WHERE nombre = N'Alimentos no perecederos'", transaction: tx);
+                "SELECT id FROM categorias WHERE nombre = 'Alimentos no perecederos'", transaction: tx);
             var catHigiene = await db.ExecuteScalarAsync<int>(
-                "SELECT id FROM categorias WHERE nombre = N'Higiene'", transaction: tx);
+                "SELECT id FROM categorias WHERE nombre = 'Higiene'", transaction: tx);
 
             var listaCentros = new[]
             {
@@ -57,12 +59,12 @@ public static class Seed
                 var c = listaCentros[i];
                 var centroId = await db.ExecuteScalarAsync<int>(
                     @"INSERT INTO centros_acopio (nombre, direccion, latitud, longitud, coordinador_id)
-                      OUTPUT INSERTED.id VALUES (@Nombre, @Dir, @Lat, @Lng, @coordId)",
+                      VALUES (@Nombre, @Dir, @Lat, @Lng, @coordId) RETURNING id",
                     new { c.Nombre, c.Dir, c.Lat, c.Lng, coordId }, tx);
 
                 foreach (var ins in insumos)
                 {
-                    // el centro Norte no tiene papel higiénico, sirve para probar el reparto por inventario
+                    // El centro Norte no tiene papel higiénico, esto nos sirve para probar el reparto por inventario
                     if (i == 1 && ins.Nombre == "Papel higiénico") continue;
 
                     await db.ExecuteAsync(
@@ -77,7 +79,6 @@ public static class Seed
         }
         catch (Exception ex)
         {
-            // Si la base no esta disponible la app arranca igual
             Console.WriteLine("No se pudo sembrar la base: " + ex.Message);
         }
     }
