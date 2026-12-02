@@ -3,7 +3,7 @@ export function leerLocal(clave: string): string | null {
   try { return localStorage.getItem(clave); } catch { return null; }
 }
 export function guardarLocal(clave: string, valor: string): void {
-  try { localStorage.setItem(clave, valor); } catch { /* sin almacenamiento disponible */ }
+  try { localStorage.setItem(clave, valor); } catch { /*sin almacenamiento disponible*/}
 }
 
 //sessionStorage, se borra al cerrar la pestaña
@@ -11,10 +11,10 @@ export function leerSesion(clave: string): string | null {
   try { return sessionStorage.getItem(clave); } catch { return null; }
 }
 export function guardarSesion(clave: string, valor: string): void {
-  try { sessionStorage.setItem(clave, valor); } catch { /* sin almacenamiento disponible */ }
+  try { sessionStorage.setItem(clave, valor); } catch {/*sin almacenamiento disponible */}
 }
 export function borrarSesion(clave: string): void {
-  try { sessionStorage.removeItem(clave); } catch { /* sin almacenamiento disponible */ }
+  try { sessionStorage.removeItem(clave); } catch {/*sin almacenamiento disponible */}
 }
 
 //cookies del lado del navegador
